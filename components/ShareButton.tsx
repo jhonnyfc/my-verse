@@ -16,7 +16,7 @@ export function ShareButton({ text, title, className }: ShareButtonProps) {
   const handleShare = async () => {
     const url = window.location.href;
 
-    const shareText = `${url}\n${text}`;
+    const shareText = `${url}\n\n${text}`;
 
     const shareData = {
       text: shareText,
