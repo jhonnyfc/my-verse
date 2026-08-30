@@ -15,10 +15,11 @@ export function ShareButton({ text, title, className }: ShareButtonProps) {
 
   const handleShare = async () => {
     const url = window.location.href;
+
+    const shareText = `${url}\n${text}`;
+
     const shareData = {
-      title,
-      text: `${url}\n${text}`,
-      url: "",
+      text: shareText,
     };
 
     if (navigator.share) {
@@ -30,7 +31,7 @@ export function ShareButton({ text, title, className }: ShareButtonProps) {
     } else {
       // Fallback to copy to clipboard
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(shareText);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       } catch (err) {
