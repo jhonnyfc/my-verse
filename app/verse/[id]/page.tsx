@@ -82,7 +82,7 @@ export default async function VersePage({ params, searchParams }: Props) {
       <AnimatedBackground />
       <Analytics />
 
-      <div className="z-10 w-full max-w-4xl flex flex-col items-center space-y-12">
+      <div className="z-10 w-full max-w-4xl flex flex-col items-center justify-between gap-[23px]">
         <div className="w-full flex justify-between items-center">
           <Link
             href="/"
@@ -104,7 +104,6 @@ export default async function VersePage({ params, searchParams }: Props) {
             </a>
           </div>
         </div>
-
         <VerseCard verse={verse} />
         <ShareButton
           title={`YourVerse`}
