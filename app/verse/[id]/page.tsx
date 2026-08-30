@@ -107,7 +107,7 @@ export default async function VersePage({ params, searchParams }: Props) {
         <VerseCard verse={verse} />
         <ShareButton
           title={`YourVerse`}
-          text={`My today's verse: "${verse.text.substring(0, 30)}..."\n\n`}
+          text={`My today's verse: "${verse.text.substring(0, 30)}..."`}
         />
       </div>
     </main>

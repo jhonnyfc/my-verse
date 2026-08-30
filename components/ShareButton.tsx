@@ -17,8 +17,8 @@ export function ShareButton({ text, title, className }: ShareButtonProps) {
     const url = window.location.href;
     const shareData = {
       title,
-      text,
-      url,
+      text: `${url}\n${text}`,
+      url: "",
     };
 
     if (navigator.share) {
