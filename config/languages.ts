@@ -1,4 +1,4 @@
-export type SupportedLanguage = "en" | "es";
+export type SupportedLanguage = "en" | "es" | "pt" | "it" | "fr";
 
 export interface LanguageConfig {
   code: SupportedLanguage;
@@ -17,8 +17,8 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
   en: {
     code: "en",
     name: "English",
-    helloAoTranslationId: "BSB", // Berean Standard Bible
-    youVersionId: "111", // NIV
+    helloAoTranslationId: "eng_webc", // World English Bible (Catholic)
+    youVersionId: "463", // NABRE (New American Bible, Revised Edition)
     labels: {
       discoverVerse: "Discover Today's Verse",
       readFullChapter: "Read full chapter",
@@ -27,11 +27,41 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
   es: {
     code: "es",
     name: "Español",
-    helloAoTranslationId: "spa_r09", // Reina-Valera 1909
-    youVersionId: "149", // RVR1960
+    helloAoTranslationId: "spa_bes", // Biblia en Español Sencillo (Closest public domain)
+    youVersionId: "68", // DHH94I (Dios Habla Hoy - Catholic Edition)
     labels: {
       discoverVerse: "Descubrir Versículo de Hoy",
       readFullChapter: "Leer capítulo completo",
+    },
+  },
+  pt: {
+    code: "pt",
+    name: "Português",
+    helloAoTranslationId: "por_blj", // Bíblia Livre (Closest public domain)
+    youVersionId: "211", // NTLH (Catholic Edition)
+    labels: {
+      discoverVerse: "Descobrir Versículo de Hoje",
+      readFullChapter: "Ler capítulo completo",
+    },
+  },
+  it: {
+    code: "it",
+    name: "Italiano",
+    helloAoTranslationId: "ita_dio", // Diodati (Closest public domain)
+    youVersionId: "1195", // CEI (Conferenza Episcopale Italiana)
+    labels: {
+      discoverVerse: "Scopri il versetto di oggi",
+      readFullChapter: "Leggi il capitolo completo",
+    },
+  },
+  fr: {
+    code: "fr",
+    name: "Français",
+    helloAoTranslationId: "fra_ncl", // Sainte Bible néo-Crampon Libre (Catholic)
+    youVersionId: "2138", // AELF (Association Épiscopale Liturgique pour les pays Francophones)
+    labels: {
+      discoverVerse: "Découvrir le verset du jour",
+      readFullChapter: "Lire le chapitre complet",
     },
   },
 };
