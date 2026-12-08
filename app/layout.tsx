@@ -30,7 +30,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-neutral-950 text-neutral-50 font-sans selection:bg-neutral-800 selection:text-white">
         {children}
-        <LocalReminder />
+        {false ? <LocalReminder /> : <></>}
       </body>
     </html>
   );

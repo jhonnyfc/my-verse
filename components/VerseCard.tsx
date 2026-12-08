@@ -4,13 +4,16 @@ import { Card } from "@/components/ui/card";
 import { type Verse } from "@/services/verseService";
 import { motion } from "framer-motion";
 
+import { cn } from "@/lib/utils";
+
 interface VerseCardProps {
   verse: Verse;
+  className?: string;
 }
 
-export function VerseCard({ verse }: VerseCardProps) {
+export function VerseCard({ verse, className }: VerseCardProps) {
   return (
-    <Card className="max-w-2xl w-full mx-auto relative overflow-hidden">
+    <Card className={cn("max-w-2xl w-full mx-auto relative overflow-hidden", className)}>
       {/* Subtle top highlight */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 

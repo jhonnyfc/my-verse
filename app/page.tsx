@@ -5,7 +5,7 @@ import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { Button } from "@/components/ui/button";
 import { getRandomVerseId } from "@/services/verseService";
 import { useRouter } from "next/navigation";
-import { BookOpen, Loader2 } from "lucide-react";
+import { BookOpen, Loader2, ChevronsDown } from "lucide-react";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import {
   LANGUAGES,
@@ -16,7 +16,9 @@ import { Analytics } from "@vercel/analytics/next";
 
 export default function Home() {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
+  const [navigatingTo, setNavigatingTo] = useState<"daily" | "scroll" | null>(
+    null,
+  );
   const [lang, setLang] = useState<SupportedLanguage>(DEFAULT_LANGUAGE);
 
   // Load saved system language from localStorage on mount
@@ -34,7 +36,7 @@ export default function Home() {
   }
 
   async function handleDiscover() {
-    setLoading(true);
+    setNavigatingTo("daily");
 
     const today = new Date().toDateString();
     const storageDateKey = `daily_verse_date`;
@@ -60,8 +62,13 @@ export default function Home() {
       router.push(`/verse/${newId}?lang=${lang}`);
     } catch (e) {
       console.error(e);
-      setLoading(false);
+      setNavigatingTo(null);
     }
+  }
+
+  function handleScroll() {
+    setNavigatingTo("scroll");
+    router.push(`/scroll?lang=${lang}`);
   }
 
   const currentLangConfig = LANGUAGES[lang];
@@ -88,7 +95,7 @@ export default function Home() {
         </div>
 
         <div
-          className="flex flex-col sm:flex-row items-center gap-4 animate-fade-in-up"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto animate-fade-in-up"
           style={{
             animationDelay: "0.2s",
             animationDuration: "1s",
@@ -97,14 +104,30 @@ export default function Home() {
         >
           <Button
             onClick={handleDiscover}
-            disabled={loading}
+            disabled={navigatingTo !== null}
             size="lg"
             className="w-full sm:w-auto shadow-2xl shadow-white/10"
           >
-            {loading ? (
+            {navigatingTo === "daily" ? (
               <Loader2 className="w-5 h-5 animate-spin" />
             ) : (
               currentLangConfig.labels.discoverVerse
+            )}
+          </Button>
+          <Button
+            onClick={handleScroll}
+            disabled={navigatingTo !== null}
+            variant="secondary"
+            size="lg"
+            className="w-full sm:w-auto border border-white/10 bg-white/5 hover:bg-white/10 text-neutral-100 backdrop-blur-md"
+          >
+            {navigatingTo === "scroll" ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : (
+              <>
+                <ChevronsDown className="w-4 h-4 mr-2 text-neutral-300" />
+                {currentLangConfig.labels.scrollButton}
+              </>
             )}
           </Button>
         </div>

@@ -9,7 +9,13 @@ export interface LanguageConfig {
   youVersionId: string;
   labels: {
     discoverVerse: string;
+    scrollButton: string;
     readFullChapter: string;
+    backToHome: string;
+    scrollHintMobile: string;
+    scrollHintDesktop: string;
+    loadError: string;
+    retry: string;
   };
 }
 
@@ -21,7 +27,13 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     youVersionId: "463", // NABRE (New American Bible, Revised Edition)
     labels: {
       discoverVerse: "Discover Today's Verse",
+      scrollButton: "Scroll Verses",
       readFullChapter: "Read full chapter",
+      backToHome: "Back to Home",
+      scrollHintMobile: "Swipe up for next verse",
+      scrollHintDesktop: "Scroll or use ↑ ↓ keys",
+      loadError: "Could not load another verse.",
+      retry: "Try again",
     },
   },
   es: {
@@ -31,7 +43,13 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     youVersionId: "68", // DHH94I (Dios Habla Hoy - Catholic Edition)
     labels: {
       discoverVerse: "Descubrir Versículo de Hoy",
+      scrollButton: "Explorar Versículos",
       readFullChapter: "Leer capítulo completo",
+      backToHome: "Volver al inicio",
+      scrollHintMobile: "Desliza hacia arriba para ver otro",
+      scrollHintDesktop: "Desplázate o usa las teclas ↑ ↓",
+      loadError: "No se pudo cargar otro versículo.",
+      retry: "Reintentar",
     },
   },
   pt: {
@@ -41,7 +59,13 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     youVersionId: "211", // NTLH (Catholic Edition)
     labels: {
       discoverVerse: "Descobrir Versículo de Hoje",
+      scrollButton: "Explorar Versículos",
       readFullChapter: "Ler capítulo completo",
+      backToHome: "Voltar ao início",
+      scrollHintMobile: "Deslize para cima para o próximo",
+      scrollHintDesktop: "Role ou use as teclas ↑ ↓",
+      loadError: "Não foi possível carregar outro versículo.",
+      retry: "Tentar novamente",
     },
   },
   it: {
@@ -51,7 +75,13 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     youVersionId: "1195", // CEI (Conferenza Episcopale Italiana)
     labels: {
       discoverVerse: "Scopri il versetto di oggi",
+      scrollButton: "Scorri Versetti",
       readFullChapter: "Leggi il capitolo completo",
+      backToHome: "Torna alla home",
+      scrollHintMobile: "Scorri verso l'alto per il prossimo",
+      scrollHintDesktop: "Scorri o usa i tasti ↑ ↓",
+      loadError: "Impossibile caricare un altro versetto.",
+      retry: "Riprova",
     },
   },
   fr: {
@@ -61,7 +91,13 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     youVersionId: "2138", // AELF (Association Épiscopale Liturgique pour les pays Francophones)
     labels: {
       discoverVerse: "Découvrir le verset du jour",
+      scrollButton: "Parcourir les versets",
       readFullChapter: "Lire le chapitre complet",
+      backToHome: "Retour à l'accueil",
+      scrollHintMobile: "Glissez vers le haut pour le suivant",
+      scrollHintDesktop: "Faites défiler ou utilisez ↑ ↓",
+      loadError: "Impossible de charger un autre verset.",
+      retry: "Réessayer",
     },
   },
 };

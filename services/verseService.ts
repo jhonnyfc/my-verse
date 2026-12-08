@@ -17,6 +17,37 @@ export type Verse = {
   text: string;
 };
 
+export type VerseEntry = {
+  id: string;
+  verse: Verse;
+};
+
+interface ChapterVerseItem {
+  type: string;
+  number: number;
+  content: unknown;
+}
+
+interface ChapterApiResponse {
+  book: { name: string };
+  chapter: { content: ChapterVerseItem[] };
+}
+
+function extractVerseText(content: unknown): string {
+  if (!Array.isArray(content)) {
+    return typeof content === "string" ? content : "";
+  }
+  return content
+    .map((part: unknown) => {
+      if (typeof part === "string") return part;
+      if (part && typeof part === "object" && "text" in part) {
+        return String((part as { text?: unknown }).text ?? "");
+      }
+      return "";
+    })
+    .join("");
+}
+
 // A curated list of books and their total chapter counts for the randomizer
 const BOOKS = [
   { id: "GEN", name: "Genesis", chapters: 50 },
@@ -77,6 +108,85 @@ export async function getRandomVerseId(): Promise<string> {
   }
 }
 
+async function fetchChapter(
+  translation: string,
+  bookId: string,
+  chapter: number | string,
+  cache: RequestCache = "force-cache",
+): Promise<ChapterApiResponse | null> {
+  const response = await fetch(
+    `https://bible.helloao.org/api/${translation}/${bookId}/${chapter}.json`,
+    { cache },
+  );
+  if (!response.ok) return null;
+  return response.json();
+}
+
+export async function getRandomVerse(
+  lang: SupportedLanguage = DEFAULT_LANGUAGE,
+  excludeIds: string[] = [],
+): Promise<VerseEntry | null> {
+  const config = LANGUAGES[lang] || LANGUAGES[DEFAULT_LANGUAGE];
+  const translation = config.helloAoTranslationId;
+  const excludeSet = new Set(excludeIds);
+
+  // Retry a few times in case a chapter fetch fails or every verse in it was already seen
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const randomBook = getRandomElement(BOOKS);
+      const randomChapter = getRandomInt(1, randomBook.chapters + 1);
+      const data = await fetchChapter(
+        translation,
+        randomBook.id,
+        randomChapter,
+      );
+
+      if (!data) continue;
+
+      const verses = data.chapter.content.filter(
+        (item) => item.type === "verse",
+      );
+      if (verses.length === 0) continue;
+
+      const unseenVerses = verses.filter(
+        (v) =>
+          !excludeSet.has(
+            encodeBase64Url(`${randomBook.id}-${randomChapter}-${v.number}`),
+          ),
+      );
+      const pool = unseenVerses.length > 0 ? unseenVerses : verses;
+      const randomVerse = getRandomElement(pool);
+      const text = extractVerseText(randomVerse.content);
+
+      if (!text.trim()) continue;
+
+      const id = encodeBase64Url(
+        `${randomBook.id}-${randomChapter}-${randomVerse.number}`,
+      );
+
+      return {
+        id,
+        verse: {
+          language: lang,
+          bookId: randomBook.id,
+          book: data.book.name,
+          chapter: randomChapter,
+          verse: randomVerse.number,
+          text,
+        },
+      };
+    } catch (error) {
+      console.error("Error fetching random verse:", error);
+    }
+  }
+
+  // Final fallback if the API fails repeatedly
+  const fallbackId = encodeBase64Url("JHN-3-16");
+  const fallbackVerse = await getVerseFromId(fallbackId, lang);
+  if (!fallbackVerse) return null;
+  return { id: fallbackId, verse: fallbackVerse };
+}
+
 export async function getVerseFromId(
   id: string,
   lang: SupportedLanguage = DEFAULT_LANGUAGE,
@@ -100,63 +210,28 @@ export async function getVerseFromId(
     const translation = config.helloAoTranslationId;
 
     // Fetch the specific chapter
-    const response = await fetch(
-      `https://bible.helloao.org/api/${translation}/${bookId}/${chapter}.json`,
-      { cache: "force-cache" }, // We can cache this heavily since Bible text doesn't change
+    const data = await fetchChapter(
+      translation,
+      bookId,
+      chapter,
+      "force-cache",
     );
+    if (!data) return null;
 
-    if (!response.ok) {
-      return null;
-    }
+    const verses = data.chapter.content.filter((item) => item.type === "verse");
+    const targetVerse =
+      verses.find((item) => item.number === parseInt(verseNumber, 10)) ??
+      verses[0];
 
-    const data = await response.json();
-
-    // Find the specific verse
-    const verseObj = data.chapter.content.find(
-      (item: any) =>
-        item.type === "verse" && item.number === parseInt(verseNumber, 10),
-    );
-
-    if (!verseObj) {
-      // In rare cases where translations have different verse mappings, fallback to verse 1
-      const firstVerse = data.chapter.content.find(
-        (item: any) => item.type === "verse",
-      );
-      if (!firstVerse) return null;
-
-      const fallbackText = Array.isArray(firstVerse.content)
-        ? firstVerse.content
-            .map((c: any) => (typeof c === "string" ? c : c.text))
-            .join("")
-        : firstVerse.content;
-
-      return {
-        language: lang,
-        bookId,
-        book: data.book.name,
-        chapter: parseInt(chapter, 10),
-        verse: firstVerse.number,
-        text: fallbackText,
-      };
-    }
-
-    // Combine text if it's an array (sometimes verse content is split by formatting)
-    const text = Array.isArray(verseObj.content)
-      ? verseObj.content
-          .map((c: any) => (typeof c === "string" ? c : c.text))
-          .join("")
-      : verseObj.content;
-
-    // Use the localized book name from the API response
-    const bookName = data.book.name;
+    if (!targetVerse) return null;
 
     return {
       language: lang,
       bookId,
-      book: bookName,
+      book: data.book.name,
       chapter: parseInt(chapter, 10),
-      verse: parseInt(verseNumber, 10),
-      text,
+      verse: targetVerse.number,
+      text: extractVerseText(targetVerse.content),
     };
   } catch (error) {
     console.error("Error fetching verse:", error);

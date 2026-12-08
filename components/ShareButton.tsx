@@ -7,18 +7,22 @@ import { cn } from "@/lib/utils";
 interface ShareButtonProps {
   text?: string;
   title?: string;
+  url?: string;
   className?: string;
 }
 
-export function ShareButton({ text, title, className }: ShareButtonProps) {
+export function ShareButton({ text, title, url, className }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
-    const url = window.location.href;
+    const targetUrl = url
+      ? new URL(url, window.location.origin).toString()
+      : window.location.href;
 
-    const shareText = `${url}\n\n${text}`;
+    const shareText = text ? `${targetUrl}\n\n${text}` : targetUrl;
 
     const shareData = {
+      title,
       text: shareText,
     };
 
@@ -44,7 +48,7 @@ export function ShareButton({ text, title, className }: ShareButtonProps) {
     <button
       onClick={handleShare}
       className={cn(
-        "group flex items-center text-sm font-medium text-neutral-400 text-white transition-colors",
+        "group flex items-center text-sm font-medium text-neutral-400 hover:text-white transition-colors",
         className,
       )}
     >
