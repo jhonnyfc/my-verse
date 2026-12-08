@@ -16,8 +16,15 @@ export interface LanguageConfig {
     scrollHintDesktop: string;
     loadError: string;
     retry: string;
+    aboutLabel: string;
+    aboutMessage: string;
   };
 }
+
+export const CREATOR_CONFIG = {
+  instagramHandle: "@jhonny.fcp",
+  instagramUrl: "https://www.instagram.com/jhonny.fcp/",
+} as const;
 
 export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
   en: {
@@ -34,6 +41,8 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
       scrollHintDesktop: "Scroll or use ↑ ↓ keys",
       loadError: "Could not load another verse.",
       retry: "Try again",
+      aboutLabel: "About",
+      aboutMessage: "A quiet space for daily Scripture. Made with care.",
     },
   },
   es: {
@@ -50,6 +59,8 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
       scrollHintDesktop: "Desplázate o usa las teclas ↑ ↓",
       loadError: "No se pudo cargar otro versículo.",
       retry: "Reintentar",
+      aboutLabel: "Acerca de",
+      aboutMessage: "Un espacio tranquilo para la Escritura diaria. Hecho con cariño.",
     },
   },
   pt: {
@@ -66,6 +77,8 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
       scrollHintDesktop: "Role ou use as teclas ↑ ↓",
       loadError: "Não foi possível carregar outro versículo.",
       retry: "Tentar novamente",
+      aboutLabel: "Sobre",
+      aboutMessage: "Um espaço tranquilo para a Escritura diária. Feito com carinho.",
     },
   },
   it: {
@@ -82,6 +95,8 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
       scrollHintDesktop: "Scorri o usa i tasti ↑ ↓",
       loadError: "Impossibile caricare un altro versetto.",
       retry: "Riprova",
+      aboutLabel: "Info",
+      aboutMessage: "Uno spazio tranquillo per la Scrittura quotidiana. Fatto con cura.",
     },
   },
   fr: {
@@ -98,6 +113,8 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
       scrollHintDesktop: "Faites défiler ou utilisez ↑ ↓",
       loadError: "Impossible de charger un autre verset.",
       retry: "Réessayer",
+      aboutLabel: "À propos",
+      aboutMessage: "Un espace paisible pour l'Écriture quotidienne. Fait avec soin.",
     },
   },
 };

@@ -7,6 +7,7 @@ import { getRandomVerseId } from "@/services/verseService";
 import { useRouter } from "next/navigation";
 import { BookOpen, Loader2, ChevronsDown } from "lucide-react";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { AboutPopover } from "@/components/AboutPopover";
 import {
   LANGUAGES,
   SupportedLanguage,
@@ -132,6 +133,8 @@ export default function Home() {
           </Button>
         </div>
       </div>
+
+      <AboutPopover lang={lang} />
     </main>
   );
 }
