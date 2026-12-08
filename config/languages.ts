@@ -40,7 +40,7 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     code: "es",
     name: "Español",
     helloAoTranslationId: "spa_bes", // Biblia en Español Sencillo (Closest public domain)
-    youVersionId: "68", // DHH94I (Dios Habla Hoy - Catholic Edition)
+    youVersionId: "442", // DHHED (Dios Habla Hoy Con Deuterocanónicos Versión Española)
     labels: {
       discoverVerse: "Descubrir Versículo de Hoy",
       scrollButton: "Explorar Versículos",
@@ -56,7 +56,7 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     code: "pt",
     name: "Português",
     helloAoTranslationId: "por_blj", // Bíblia Livre (Closest public domain)
-    youVersionId: "211", // NTLH (Catholic Edition)
+    youVersionId: "4542", // AVM (Bíblia Sagrada Ave-Maria - Catholic)
     labels: {
       discoverVerse: "Descobrir Versículo de Hoje",
       scrollButton: "Explorar Versículos",
@@ -72,7 +72,7 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     code: "it",
     name: "Italiano",
     helloAoTranslationId: "ita_dio", // Diodati (Closest public domain)
-    youVersionId: "1195", // CEI (Conferenza Episcopale Italiana)
+    youVersionId: "1196", // ICL00D (Traduzione Interconfessionale in Lingua Corrente, with Deuterocanonicals)
     labels: {
       discoverVerse: "Scopri il versetto di oggi",
       scrollButton: "Scorri Versetti",
@@ -88,7 +88,7 @@ export const LANGUAGES: Record<SupportedLanguage, LanguageConfig> = {
     code: "fr",
     name: "Français",
     helloAoTranslationId: "fra_ncl", // Sainte Bible néo-Crampon Libre (Catholic)
-    youVersionId: "2138", // AELF (Association Épiscopale Liturgique pour les pays Francophones)
+    youVersionId: "504", // BCC1923 (Bible catholique Crampon 1923)
     labels: {
       discoverVerse: "Découvrir le verset du jour",
       scrollButton: "Parcourir les versets",
